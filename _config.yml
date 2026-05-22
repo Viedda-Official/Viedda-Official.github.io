@@ -1,0 +1,21 @@
+title: "Viedda Journal"
+description: "Stories of craft, material, and the slow art of making things that last."
+baseurl: ""
+url: ""
+
+author:
+  name: "Viedda"
+
+permalink: /journal/:year/:month/:day/:title/
+
+plugins:
+  - jekyll-feed
+  - jekyll-seo-tag
+
+markdown: kramdown
+highlighter: rouge
+
+exclude:
+  - Gemfile
+  - Gemfile.lock
+  - README.md

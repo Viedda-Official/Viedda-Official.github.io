@@ -1,0 +1,28 @@
+---
+layout: default
+---
+
+<section class="post-hero">
+  <p class="label post-hero-category">{{ page.category | default: "Journal" }}</p>
+  <h1 class="post-hero-title">{{ page.title }}</h1>
+  <p class="post-hero-meta">{{ page.date | date: "%B %d, %Y" }}{% if page.read_time %} &nbsp;·&nbsp; {{ page.read_time }} min read{% endif %}</p>
+</section>
+
+<article class="post-body">
+  {{ content }}
+</article>
+
+<nav class="post-nav">
+  {% if page.previous.url %}
+  <a href="{{ page.previous.url | relative_url }}" class="post-nav-item">
+    <p class="post-nav-dir">← Previous</p>
+    <p class="post-nav-title">{{ page.previous.title }}</p>
+  </a>
+  {% endif %}
+  {% if page.next.url %}
+  <a href="{{ page.next.url | relative_url }}" class="post-nav-item" style="text-align:right;">
+    <p class="post-nav-dir">Next →</p>
+    <p class="post-nav-title">{{ page.next.title }}</p>
+  </a>
+  {% endif %}
+</nav>

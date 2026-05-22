@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{% if page.title %}{{ page.title }} — {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
+  {% seo %}
+  <link rel="stylesheet" href="{{ '/assets/css/main.css' | relative_url }}" />
+  <link rel="icon" type="image/png" href="{{ '/assets/images/viedda-icon-Gold.png' | relative_url }}" />
+</head>
+<body>
+
+  <nav class="site-nav">
+    <a href="{{ '/' | relative_url }}" class="nav-logo">
+      <img src="{{ '/assets/images/viedda-icon-Gold.png' | relative_url }}" alt="Viedda monogram" />
+      <img src="{{ '/assets/images/viedda-wordmark-Gold.png' | relative_url }}" alt="Viedda" style="height:22px;" />
+    </a>
+    <ul class="nav-links">
+      <li><a href="{{ '/' | relative_url }}">Journal</a></li>
+      <li><a href="{{ '/craft/' | relative_url }}">Craft</a></li>
+      <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    {{ content }}
+  </main>
+
+  <footer class="site-footer">
+    <div class="footer-logo">
+      <img src="{{ '/assets/images/viedda-lockup-transparent.png' | relative_url }}" alt="Viedda" />
+    </div>
+    <p class="footer-tagline">Handcrafted leather goods · Made with intention</p>
+    <ul class="footer-links">
+      <li><a href="{{ '/' | relative_url }}">Journal</a></li>
+      <li><a href="{{ '/craft/' | relative_url }}">Craft</a></li>
+      <li><a href="{{ '/about/' | relative_url }}">About</a></li>
+    </ul>
+    <p class="footer-copy">&copy; {{ 'now' | date: "%Y" }} Viedda. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>
